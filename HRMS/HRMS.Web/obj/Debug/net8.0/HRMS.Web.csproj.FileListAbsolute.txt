@@ -1,0 +1,8 @@
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.csproj.AssemblyReference.cache
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.AssemblyInfoInputs.cache
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.AssemblyInfo.cs
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.csproj.CoreCompileInputs.cache
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.RazorAssemblyInfo.cache
+C:\Users\faroo\Downloads\HRMS\HRMS.Web\obj\Debug\net8.0\HRMS.Web.RazorAssemblyInfo.cs

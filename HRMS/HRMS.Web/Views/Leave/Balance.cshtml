@@ -1,0 +1,244 @@
+@model Dictionary<string, int>
+@{
+    ViewData["Title"] = "Leave Balance";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Leave Balance</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="/Leave" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left me-1"></i> Back to Leave
+        </a>
+    </div>
+</div>
+
+<!-- Leave Balance Cards -->
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Key</h5>
+                        <div class="display-4 text-primary fw-bold">@item.Value</div>
+                        <p class="card-text">Days Available</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">Resets annually on January 1st</small>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                No leave balance information available.
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Leave Usage Statistics -->
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Leave Usage This Year</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Leave Type</th>
+                                <th>Total Allocated</th>
+                                <th>Used</th>
+                                <th>Remaining</th>
+                                <th>Usage %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Annual Leave</td>
+                                <td>20</td>
+                                <td>5</td>
+                                <td>15</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 25%">25%</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sick Leave</td>
+                                <td>10</td>
+                                <td>2</td>
+                                <td>8</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 20%">20%</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Emergency Leave</td>
+                                <td>5</td>
+                                <td>0</td>
+                                <td>5</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 0%">0%</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Summary</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Total Leave Days
+                        <span class="badge bg-primary rounded-pill">35</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Days Used
+                        <span class="badge bg-warning rounded-pill">7</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Days Remaining
+                        <span class="badge bg-success rounded-pill">28</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Utilization Rate
+                        <span class="badge bg-info rounded-pill">20%</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leave Policy Information -->
+<div class="card mt-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Leave Policy Information</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>General Rules:</h6>
+                <ul>
+                    <li>All leave requests require manager approval</li>
+                    <li>Submit requests at least 3 working days in advance</li>
+                    <li>Medical certificate required for sick leave > 3 days</li>
+                    <li>Annual leave can be carried over up to 5 days</li>
+                    <li>Emergency leave requires immediate notification</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h6>Contact Information:</h6>
+                <ul>
+                    <li><strong>HR Department:</strong> hr@company.com</li>
+                    <li><strong>Leave Queries:</strong> leave@company.com</li>
+                    <li><strong>Emergency Contact:</strong> +1 (234) 567-8900</li>
+                    <li><strong>Office Hours:</strong> Mon-Fri, 9 AM - 5 PM</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-3">
+            <h6><i class="bi bi-lightbulb me-2"></i>Important Notes:</h6>
+            <ul class="mb-0">
+                <li>Balance updates overnight after approval</li>
+                <li>Pending requests are deducted from available balance</li>
+                <li>Rejected requests return balance immediately</li>
+                <li>Contact HR for exceptional circumstances</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-4">
+    <div class="col-md-4">
+        <a href="/Leave" class="btn btn-primary w-100">
+            <i class="bi bi-calendar-plus me-2"></i>Request Leave
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a href="/Leave/History" class="btn btn-outline-primary w-100">
+            <i class="bi bi-clock-history me-2"></i>View History
+        </a>
+    </div>
+    <div class="col-md-4">
+        <button type="button" class="btn btn-outline-secondary w-100" onclick="window.print()">
+            <i class="bi bi-printer me-2"></i>Print Balance
+        </button>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .progress {
+            border-radius: 10px;
+            background-color: #e9ecef;
+        }
+        .progress-bar {
+            border-radius: 10px;
+        }
+        .list-group-item {
+            border: none;
+            padding: 0.75rem 0;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Add animation to numbers
+            $('.display-4').each(function() {
+                var $this = $(this);
+                var countTo = $this.text();
+                $({ countNum: 0 }).animate({
+                    countNum: countTo
+                }, {
+                    duration: 1000,
+                    easing: 'swing',
+                    step: function() {
+                        $this.text(Math.floor(this.countNum));
+                    },
+                    complete: function() {
+                        $this.text(this.countNum);
+                    }
+                });
+            });
+            
+            // Auto-refresh every 5 minutes
+            setInterval(function() {
+                location.reload();
+            }, 300000); // 5 minutes
+        });
+    </script>
+}

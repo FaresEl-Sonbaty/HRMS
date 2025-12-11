@@ -1,0 +1,215 @@
+@model List<HRMS.Web.Data.LeaveRequest>
+@{
+    ViewData["Title"] = "Approve Leaves";
+}
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Approve Leave Requests</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <a href="/Leave" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back to My Leaves
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i> No pending leave requests to approve.
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Pending Approvals (@Model.Count)</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Department</th>
+                            <th>Type</th>
+                            <th>Dates</th>
+                            <th>Duration</th>
+                            <th>Reason</th>
+                            <th>Requested</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var request in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@request.Employee?.FirstName @request.Employee?.LastName</strong><br>
+                                    <small class="text-muted">@request.Employee?.Email</small>
+                                </td>
+                                <td>@request.Employee?.Department?.Name</td>
+                                <td>
+                                    <span class="badge bg-info">@request.LeaveType</span>
+                                </td>
+                                <td>
+                                    @request.StartDate.ToString("dd/MM/yyyy")<br>
+                                    <small>to</small><br>
+                                    @request.EndDate.ToString("dd/MM/yyyy")
+                                </td>
+                                <td>
+                                    <strong>@((request.EndDate - request.StartDate).Days + 1)</strong> days
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-info" data-bs-toggle="popover" 
+                                            title="Leave Reason" data-bs-content="@request.Reason">
+                                        <i class="bi bi-eye"></i> View
+                                    </button>
+                                </td>
+                                <td>@request.RequestDate.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <button onclick="approveLeave(@request.LeaveRequestId, 'approve')" 
+                                                class="btn btn-success btn-sm me-1" title="Approve">
+                                            <i class="bi bi-check-circle"></i> Approve
+                                        </button>
+                                        <button onclick="approveLeave(@request.LeaveRequestId, 'reject')" 
+                                                class="btn btn-danger btn-sm me-1" title="Reject">
+                                            <i class="bi bi-x-circle"></i> Reject
+                                        </button>
+                                        <button type="button" class="btn btn-warning btn-sm" data-bs-toggle="modal" 
+                                                data-bs-target="#modifyModal-@request.LeaveRequestId" title="Request Modification">
+                                            <i class="bi bi-pencil"></i> Modify
+                                        </button>
+                                    </div>
+
+                                    <!-- Modify Modal -->
+                                    <div class="modal fade" id="modifyModal-@request.LeaveRequestId" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Request Modification</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Comments for Employee</label>
+                                                        <textarea id="comments-@request.LeaveRequestId" class="form-control" rows="3" 
+                                                                  placeholder="Please specify what needs to be modified..."></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="button" class="btn btn-primary" 
+                                                            onclick="requestModification(@request.LeaveRequestId)">
+                                                        Send Request
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approval Statistics -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Total Pending</h5>
+                    <h2>@Model.Count</h2>
+                    <p class="card-text">Requests awaiting your decision</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Ready to Approve</h5>
+                    <h2>@Model.Count(r => (r.EndDate - r.StartDate).Days + 1 <= 10)</h2>
+                    <p class="card-text">Requests ≤ 10 days</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Needs Attention</h5>
+                    <h2>@Model.Count(r => (r.EndDate - r.StartDate).Days + 1 > 10)</h2>
+                    <p class="card-text">Requests > 10 days</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i> No pending leave requests to approve.
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Initialize popovers
+            $('[data-bs-toggle="popover"]').popover({
+                trigger: 'hover',
+                placement: 'top'
+            });
+        });
+
+        function approveLeave(leaveRequestId, decision) {
+            var action = decision === 'approve' ? 'approve' : 'reject';
+            var confirmMessage = decision === 'approve' 
+                ? 'Are you sure you want to APPROVE this leave request?' 
+                : 'Are you sure you want to REJECT this leave request?';
+            
+            if (!confirm(confirmMessage)) return;
+            
+            $.post('/Leave/ApproveLeave', {
+                leaveRequestId: leaveRequestId,
+                decision: decision,
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            }, function(response) {
+                if (response.success) {
+                    location.reload();
+                } else {
+                    alert('Error: ' + response.message);
+                }
+            }).fail(function() {
+                alert('Error processing request. Please try again.');
+            });
+        }
+
+        function requestModification(leaveRequestId) {
+            var comments = $('#comments-' + leaveRequestId).val();
+            if (!comments.trim()) {
+                alert('Please provide comments for the modification request.');
+                return;
+            }
+            
+            $.post('/Leave/RequestModification', {
+                leaveRequestId: leaveRequestId,
+                comments: comments,
+                __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+            }, function(response) {
+                if (response.success) {
+                    $('#modifyModal-' + leaveRequestId).modal('hide');
+                    location.reload();
+                } else {
+                    alert('Error: ' + response.message);
+                }
+            }).fail(function() {
+                alert('Error sending modification request. Please try again.');
+            });
+        }
+    </script>
+}
